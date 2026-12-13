@@ -1,0 +1,78 @@
+ENTORNO PERSONAL — MANUAL DE USO
+
+Guardá tus configuraciones, claves, fuentes y recetas Conda en un archivo cifrado.
+Elegí las categorías y revisá los archivos antes de exportar o restaurar.
+
+CREAR UN RESPALDO
+1. Elegí «Crear un respaldo», un archivo nuevo terminado en .tar.gpg y una contraseña.
+2. Desplegá «Configuraciones, claves, fuentes y Conda».
+3. Marcá las categorías y pulsá «Revisar contenido seleccionado».
+4. Revisá los archivos por aplicación. Si incluís Conda, elegí los entornos.
+5. Para guardar pines de Files, elegí las carpetas que fijaste o escribí sus
+   rutas relativas a tu carpeta personal, separadas por comas.
+6. Pulsá «Exportar respaldo cifrado». Esperá la confirmación y revisá omisiones.
+«Recordar configuraciones y rutas seleccionadas» conserva tus opciones para el próximo respaldo.
+Guardá la contraseña aparte. La recuperación del archivo depende de ella.
+
+QUÉ PODÉS TRASLADAR
+Configuraciones reconocidas de Bash, Git, nano, tmux, Starship y otras apps,
+claves SSH/GPG, almacén pass, fuentes personales y ajustes del escritorio.
+La selección de apps incluye preferencias concretas de Krita y Okular Flatpak.
+Los ajustes de Text Editor y Nautilus se incluyen con GNOME.
+.hidden combina sus entradas. Los marcadores de Files adaptan las rutas de tu
+carpeta personal al destino y conservan los marcadores que ya tenías.
+Las carpetas elegidas para pines se comprueban individualmente.
+Las ubicaciones XDG, GPG y pass personalizadas deben estar dentro de tu carpeta
+personal. Una ubicación externa requiere su propio respaldo explícito.
+Los modelos descargados de Amanuensis y los audios quedan fuera de esta selección.
+Para documentos y sistema, usá también Pika Backup y Timeshift respectivamente.
+
+COMPROBAR Y RESTAURAR
+1. Elegí «Restaurar un respaldo», el archivo y su contraseña.
+2. «Probar recuperación temporal» comprueba descifrado, integridad y estructura en
+   una carpeta temporal privada. Esa carpeta se elimina al terminar normalmente.
+3. Pulsá «Revisar contenido seleccionado». Compará los archivos nuevos, iguales y diferentes.
+4. Elegí conservar o reemplazar cada conflicto. Para .hidden y marcadores,
+   reemplazar aplica una combinación con las entradas actuales.
+5. Permití combinar claves GPG, aplicar ajustes del escritorio o restaurar pines solo si
+   querés esas acciones. Los pines se aplican a las carpetas existentes.
+6. Confirmá «Restaurar selección revisada» y guardá la ruta del registro final.
+Cada restauración guarda su propio registro y copias anteriores en
+~/.mighty-personal-recovery. También conserva la primera copia disponible con
+sufijo .before-mighty-restore. Protegé esas carpetas porque pueden contener claves.
+
+INTERRUPCIONES Y RECUPERACIÓN
+La ventana muestra la etapa actual. Podés solicitar cancelar en un punto seguro.
+Un cierre durante el trabajo ofrece esperar o solicitar cancelación.
+Si la restauración se interrumpe, abrí «Herramientas de recuperación y Conda», elegí record.json, revisá y confirmá deshacer los cambios.
+La recuperación verifica que los archivos conserven el contenido restaurado.
+Si los editaste después, preservá esos cambios antes de continuar.
+Las importaciones GPG, los pines aplicados y los ajustes de sesión tienen efectos
+propios. Revisalos por separado. El registro indica si esas etapas comenzaron.
+Las copias previas de los ajustes del escritorio se guardan junto al registro.
+Una interrupción forzada puede dejar temporales privados hasta su limpieza.
+
+CONDA
+La restauración guarda recetas en carpetas separadas por operación. Abrí
+«Avanzado», elegí environment.yml o portable.yml y un nombre nuevo.
+Revisá las advertencias sobre dependencias pip y canales o rutas locales.
+Adaptá las rutas a este equipo y confirmá esa revisión si necesitás usarlas.
+La creación puede descargar paquetes. Su disponibilidad depende de sus fuentes.
+
+DESTINOS EXTERNOS
+El respaldo está cifrado. Algunos pendrives y carpetas compartidas gestionan
+los permisos de forma diferente. Revisá cualquier advertencia del resultado.
+Si una copia se interrumpe en un destino con compatibilidad limitada, comprobá
+el archivo antes de usarlo y elegí otro nombre para repetir la exportación.
+
+TERMINAL Y AYUDA
+Acerca de muestra la versión. Las opciones globales preceden al subcomando.
+  mighty-personal-cli --categories config,fonts inventory
+  mighty-personal-cli --categories config,fonts export /ruta/entorno.tar.gpg
+  mighty-personal-cli trial /ruta/entorno.tar.gpg
+  mighty-personal-cli --categories config,fonts restore /ruta/entorno.tar.gpg
+  mighty-personal-cli undo /ruta/record.json
+restore y undo revisan primero. Agregá --apply para aplicar lo revisado.
+La contraseña se solicita de forma oculta en la terminal.
+
+Entre GNOME y Cinnamon, Entorno personal aplica solo preferencias compatibles de interfaz, fondo, ratón, panel táctil y atajos de ventanas. Conserva los archivos de configuración originales para revisión. Verificá que la imagen de fondo exista en destino. Los respaldos anteriores se interpretan como GNOME.

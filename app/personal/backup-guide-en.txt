@@ -1,0 +1,79 @@
+PERSONAL ENVIRONMENT — USER GUIDE
+
+Save your settings, keys, fonts and Conda recipes in an encrypted file.
+Choose categories and review files before exporting or restoring.
+
+CREATE A BACKUP
+1. Choose Create a backup, a new .tar.gpg file and a password.
+2. Expand Settings, keys, fonts and Conda.
+3. Select categories and choose Review selected content.
+4. Review files by application. Choose environments if including Conda.
+5. To save Files pins, select the folders you pinned or enter their
+   home-relative paths, separated by commas.
+6. Export encrypted backup, wait for confirmation and review omissions.
+Remember selected settings and paths keeps your choices for the next backup.
+Keep the password separately. Opening the backup depends on it.
+
+WHAT YOU CAN TRANSFER
+Recognised Bash, Git, nano, tmux, Starship and other application settings,
+SSH/GPG keys, pass store, personal fonts and GNOME preferences.
+The application selection includes specific Krita and Okular Flatpak settings.
+Text Editor and Nautilus preferences are included with GNOME.
+.hidden entries are merged. Files bookmarks adapt your home-directory paths
+for the destination and preserve existing bookmarks.
+Folders chosen for pins are checked individually.
+Custom XDG, GPG and pass locations must be inside your home directory.
+An external location requires its own explicit backup.
+Downloaded Amanuensis models and recorded audio are outside this selection.
+Use Pika Backup for documents and Timeshift for the system as well.
+
+CHECK AND RESTORE
+1. Choose Restore a backup, the file and its password.
+2. Test temporary recovery checks decryption, integrity and structure in a private
+   temporary folder, which is removed on normal completion.
+3. Review selected content and compare new, identical and different files.
+4. Choose keep or replace for each conflict. For .hidden and bookmarks,
+   replace merges saved entries with the current entries.
+5. Explicitly allow GPG merging, GNOME application or pin restoration when
+   desired. Saved pins apply to folders that already exist.
+6. Confirm Restore reviewed selection and keep the final recovery-record path.
+Each restoration saves its own record and previous files under
+~/.mighty-personal-recovery. The first available .before-mighty-restore copy
+is also preserved. Protect these folders because they may contain keys.
+
+INTERRUPTIONS AND RECOVERY
+The window shows the current step. You can request cancellation at a safe point.
+Closing during work offers waiting or requesting cancellation.
+If restoration stops, open Recovery and Conda tools, select record.json,
+review it and confirm undoing file changes.
+Recovery verifies that restored files still have the expected contents.
+If you edited them afterwards, preserve those edits before proceeding.
+GPG imports, applied pins and session settings have separate effects.
+Review them separately. The record indicates which external steps started.
+Previous GNOME dumps are saved alongside the recovery record.
+Forced termination may leave private temporary files until cleanup.
+
+CONDA
+Restoration saves recipes in separate operation folders. Open Advanced,
+choose environment.yml or portable.yml and a new environment name.
+Review warnings about pip dependencies and local channels or paths.
+Adapt paths to this computer and explicitly confirm review when using them.
+Creation may download packages. Availability depends on their sources.
+
+EXTERNAL DESTINATIONS
+The backup is encrypted. Some flash drives and shared folders handle
+permissions differently. Review any result warnings.
+If copying is interrupted on a destination with limited compatibility, check
+the file before using it and choose another name when repeating the export.
+
+TERMINAL AND HELP
+About shows the version. Global options precede the subcommand.
+  mighty-personal-cli --categories config,fonts inventory
+  mighty-personal-cli --categories config,fonts export /path/settings.tar.gpg
+  mighty-personal-cli trial /path/settings.tar.gpg
+  mighty-personal-cli --categories config,fonts restore /path/settings.tar.gpg
+  mighty-personal-cli undo /path/record.json
+restore and undo review first. Add --apply to apply changes.
+The password is requested through a hidden terminal prompt.
+
+Between GNOME and Cinnamon, Personal Environment applies only compatible interface, wallpaper, mouse, touchpad and window shortcut preferences. Original settings files are saved for review. Check that the wallpaper exists on the destination. Older archives are interpreted as GNOME.
